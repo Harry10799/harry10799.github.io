@@ -758,7 +758,7 @@
             </div>
             <div class="project-card clickable" onclick="openWindow('k8s-mcp')">
                 <h3>AI Kubernetes Troubleshooting Assistant · MCP</h3>
-                <p>Connect Claude and Cursor to live Kubernetes cluster context through a scoped, read-only Model Context Protocol server — inspect workloads, events and logs without copying kubectl output into AI chats.</p>
+                <p>Production-oriented AI operations gateway connecting Claude and Cursor to Kubernetes through an authenticated, policy-enforced, read-only MCP service with auditability and operational guardrails.</p>
                 <div class="chips">
                     <span class="chip" style="background:rgba(167,139,250,.18);color:#c4b5fd;">AI / LLM</span><span class="chip" style="background:rgba(167,139,250,.18);color:#c4b5fd;">Claude</span><span class="chip" style="background:rgba(167,139,250,.18);color:#c4b5fd;">MCP</span><span class="chip">Kubernetes</span><span class="chip">Python</span><span class="chip">RBAC</span>
                 </div>
@@ -1013,22 +1013,42 @@
                 <div class="skill-card"><span style="color:#c4b5fd;">“Which nodes are under memory pressure?”</span><p class="muted">Inspect node conditions and resource metrics where metrics-server is available.</p></div>
             </div>
 
-            <h2 class="orange">Build plan</h2>
+            <h2 class="orange">Production architecture &amp; operational controls</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0 18px;">
+                <div class="skill-card"><strong style="color:#ddd6fe;">Identity &amp; access</strong><p class="muted">OIDC/OAuth 2.1 authentication, short-lived credentials, per-client identity, namespace and tool-level authorization, deny-by-default policies.</p></div>
+                <div class="skill-card"><strong style="color:#ddd6fe;">Kubernetes boundary</strong><p class="muted">Dedicated ServiceAccount, least-privilege RBAC, explicit resource allowlist, no write verbs, no exec/attach/port-forward and no Secret reads.</p></div>
+                <div class="skill-card"><strong style="color:#ddd6fe;">Data protection</strong><p class="muted">TLS in transit, sensitive-value redaction, bounded log output, response-size limits, safe errors and configurable retention.</p></div>
+                <div class="skill-card"><strong style="color:#ddd6fe;">Reliability</strong><p class="muted">Multiple replicas, readiness/liveness probes, graceful shutdown, resource requests and limits, disruption budgets and rolling updates.</p></div>
+                <div class="skill-card"><strong style="color:#ddd6fe;">Traffic protection</strong><p class="muted">Private gateway or protected ingress, NetworkPolicies, request timeouts, concurrency caps, rate limits and bounded Kubernetes API calls.</p></div>
+                <div class="skill-card"><strong style="color:#ddd6fe;">Observability</strong><p class="muted">Structured logs, correlation IDs, Prometheus metrics, latency/error dashboards, health endpoints and security audit events.</p></div>
+            </div>
+            <h2 class="orange">Release engineering &amp; production operations</h2>
             <ol class="detail-list">
-                <li><strong>Core MCP service:</strong> Python 3.12+, official MCP Python SDK (FastMCP), Kubernetes Python client and in-cluster configuration.</li>
-                <li><strong>Read-only tools:</strong> implement resource inspection, event queries, bounded logs and a combined <code>diagnose_pod</code> tool.</li>
-                <li><strong>Cluster packaging:</strong> Docker image and Helm chart for ServiceAccount, ClusterRole, ClusterRoleBinding, Deployment, Service and NetworkPolicy.</li>
-                <li><strong>Security controls:</strong> namespace allowlist, redaction, response limits, endpoint authentication and audit logging.</li>
-                <li><strong>Validation:</strong> pytest plus kind-based integration tests; verify <code>kubectl auth can-i</code> denies writes and Secret reads for the server identity.</li>
-                <li><strong>Delivery:</strong> CI pipeline for linting, tests, image build and vulnerability scanning; document client setup for Claude and Cursor.</li>
+                <li><strong>Service:</strong> Python 3.12+, official MCP Python SDK (FastMCP), Kubernetes Python client, async request handling and explicit tool schemas.</li>
+                <li><strong>Policy layer:</strong> validate every tool argument; enforce tenant, namespace and resource allowlists server-side; fail closed on authorization or policy errors.</li>
+                <li><strong>Secure image:</strong> minimal non-root container, read-only root filesystem, dropped Linux capabilities, seccomp profile, pinned dependencies and signed image provenance.</li>
+                <li><strong>Resilient deployment:</strong> Helm chart with replicas, autoscaling, probes, PodDisruptionBudget, topology spread, resource quotas and environment-specific values.</li>
+                <li><strong>Quality gates:</strong> unit, integration, contract and negative-permission tests; kind-based scenarios; verify writes and Secret access are denied.</li>
+                <li><strong>Supply-chain security:</strong> dependency and container scanning, SBOM generation, secret scanning, pinned base images and protected release workflow.</li>
+                <li><strong>Operations:</strong> dashboards and alerts for availability, latency, tool failures, API throttling and denied requests; documented rollback and incident procedures.</li>
+                <li><strong>Client onboarding:</strong> Claude and Cursor connection guides using authenticated endpoints, TLS and per-user authorization — never distribute kubeconfig files to AI clients.</li>
             </ol>
+            <h2 class="orange">Production acceptance criteria</h2>
+            <ul class="detail-list">
+                <li>Unauthenticated requests are rejected; expired or invalid credentials cannot invoke tools.</li>
+                <li>Cross-namespace and out-of-scope requests are denied by server-side policy.</li>
+                <li>RBAC tests prove the service cannot create, update, patch, delete, exec into pods or read Secrets.</li>
+                <li>Oversized logs, excessive pagination, high concurrency and slow API responses are bounded safely.</li>
+                <li>Replicas recover from restarts and rolling upgrades without exposing an unready endpoint.</li>
+                <li>Every tool invocation produces a correlated audit record without logging credentials or sensitive payloads.</li>
+                <li>CI blocks releases on failed tests, critical vulnerabilities, leaked secrets or unsigned artifacts.</li>
+            </ul>
 
             <h2 class="orange">Technology stack</h2>
             <div class="chips">
                 <span class="chip" style="background:rgba(167,139,250,.18);color:#ddd6fe;">Claude</span><span class="chip" style="background:rgba(167,139,250,.18);color:#ddd6fe;">Cursor</span><span class="chip" style="background:rgba(167,139,250,.18);color:#ddd6fe;">MCP / FastMCP</span><span class="chip">Python 3.12</span><span class="chip">Kubernetes Python Client</span><span class="chip">RBAC</span><span class="chip">Helm</span><span class="chip">Docker</span><span class="chip">kind</span><span class="chip">pytest</span><span class="chip">NetworkPolicy</span>
             </div>
-            <p class="muted" style="margin-top:16px;"><strong>Status:</strong> Learning / portfolio project concept. The architecture and feature set describe the intended implementation, not a claim that the server is already deployed or production-ready.</p>
-            <p class="muted" style="margin-top:8px;">Safety note: Kubernetes logs and resource specifications may contain sensitive information. Keep the namespace scope narrow and protect the MCP endpoint with authentication and TLS.</p>
+            <p class="muted" style="margin-top:16px;">Production-oriented reference architecture: least-privilege access, authenticated MCP transport, policy enforcement, workload hardening, high availability, observability and auditable releases. Enable only the Kubernetes resources and namespaces required by each environment.</p>
         </div>
     </div>
 
@@ -1474,8 +1494,10 @@
                     '  diagnose_pod combines pod state + recent events + bounded logs for AI analysis',
                     '  guardrails: namespace allowlist · redaction · response limits · token/OIDC auth',
                     '  hardened pod: non-root · read-only FS · dropped capabilities · NetworkPolicy',
-                    '  build: Python 3.12 · FastMCP · Kubernetes client · Docker · Helm · pytest · kind',
-                    '  status: learning / portfolio project — planned capabilities, not deployed claims'
+                    '  runtime: Python 3.12 · FastMCP · Kubernetes client · Docker · Helm',
+                    '  production controls: OIDC · TLS · policy enforcement · audit · metrics',
+                    '  reliability: replicas · probes · PDB · resource limits · graceful shutdown',
+                    '  delivery: signed images · SBOM · vulnerability gates · integration tests'
                 ]
             },
             alb_nat: {

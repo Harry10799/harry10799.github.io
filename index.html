@@ -756,6 +756,14 @@
                 </div>
                 <small style="color:#0a84ff;">Click to view details →</small>
             </div>
+            <div class="project-card clickable" onclick="openWindow('k8s-mcp')">
+                <h3>AI Kubernetes Troubleshooting Assistant · MCP</h3>
+                <p>Connect Claude and Cursor to live Kubernetes cluster context through a scoped, read-only Model Context Protocol server — inspect workloads, events and logs without copying kubectl output into AI chats.</p>
+                <div class="chips">
+                    <span class="chip" style="background:rgba(167,139,250,.18);color:#c4b5fd;">AI / LLM</span><span class="chip" style="background:rgba(167,139,250,.18);color:#c4b5fd;">Claude</span><span class="chip" style="background:rgba(167,139,250,.18);color:#c4b5fd;">MCP</span><span class="chip">Kubernetes</span><span class="chip">Python</span><span class="chip">RBAC</span>
+                </div>
+                <small style="color:#c4b5fd;">Explore AI workflow &amp; security design →</small>
+            </div>
             <div class="project-card clickable" onclick="openWindow('alb-nat')">
                 <h3>ALB + NAT Gateway Web Architecture</h3>
                 <p>Two-AZ VPC design with an internet-facing Application Load Balancer, private EC2 web servers, and controlled outbound internet access through a NAT Gateway.</p>
@@ -930,6 +938,97 @@
             <div class="chips">
                 <span class="chip aws">EC2</span><span class="chip aws">ALB</span><span class="chip aws">Auto Scaling</span><span class="chip aws">RDS</span><span class="chip aws">ElastiCache</span><span class="chip aws">VPC</span><span class="chip aws">CloudFront</span><span class="chip aws">Route 53</span><span class="chip aws">Secrets Manager</span><span class="chip">Terraform</span>
             </div>
+        </div>
+    </div>
+
+    <!-- Project Detail: AI Kubernetes Read-only MCP -->
+    <div id="k8s-mcp-window" class="window" style="width: 900px; height: 720px; top: 45px; left: 170px;">
+        <div class="window-header" onmousedown="dragStart(event, this.parentElement)">
+            <div class="window-controls">
+                <button class="control-btn close" onclick="closeWindow('k8s-mcp-window')"></button>
+                <button class="control-btn minimize" onclick="minimizeWindow(this)"></button>
+                <button class="control-btn maximize" onclick="toggleMaximize(this)"></button>
+            </div>
+            <div class="window-title">AI for Kubernetes · Read-only MCP Server</div>
+        </div>
+        <div class="window-content">
+            <div style="padding:22px;border:1px solid rgba(167,139,250,.38);border-radius:18px;background:linear-gradient(135deg,rgba(109,40,217,.22),rgba(15,23,42,.78));margin-bottom:22px;">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                    <span class="chip" style="background:#6d28d9;color:#fff;">AI-POWERED DEVOPS</span>
+                    <span class="chip" style="background:rgba(167,139,250,.18);color:#ddd6fe;">MODEL CONTEXT PROTOCOL</span>
+                    <span class="chip">READ-ONLY BY DESIGN</span>
+                </div>
+                <h1 class="section-title" style="margin-bottom:8px;">Kubernetes Troubleshooting, with AI in the loop</h1>
+                <p style="font-size:15px;line-height:1.7;color:#e2e8f0;">A read-only MCP server designed to give AI assistants such as <strong style="color:#ddd6fe;">Claude</strong> and <strong style="color:#ddd6fe;">Cursor</strong> direct, controlled access to Kubernetes operational context. Ask a question in natural language; the assistant can inspect relevant cluster data and explain likely causes — without manual kubectl copy-paste.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+                    <div style="flex:1;min-width:145px;padding:12px;border-radius:12px;background:rgba(15,23,42,.72);"><div style="font-size:22px;font-weight:700;color:#c4b5fd;">Claude</div><small class="muted">AI client</small></div>
+                    <div style="flex:1;min-width:145px;padding:12px;border-radius:12px;background:rgba(15,23,42,.72);"><div style="font-size:22px;font-weight:700;color:#c4b5fd;">MCP</div><small class="muted">Tool connection protocol</small></div>
+                    <div style="flex:1;min-width:145px;padding:12px;border-radius:12px;background:rgba(15,23,42,.72);"><div style="font-size:22px;font-weight:700;color:#c4b5fd;">Kubernetes</div><small class="muted">Live operational context</small></div>
+                    <div style="flex:1;min-width:145px;padding:12px;border-radius:12px;background:rgba(15,23,42,.72);"><div style="font-size:22px;font-weight:700;color:#86efac;">Read-only</div><small class="muted">No cluster mutations</small></div>
+                </div>
+            </div>
+
+            <h2 class="orange">How the AI + MCP workflow works</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 20px;">
+                <div class="skill-card" style="border-color:rgba(167,139,250,.4);"><strong style="color:#ddd6fe;">01 · Ask</strong><p class="muted">Operator asks Claude or Cursor: “Why is payments-api crash-looping?”</p></div>
+                <div class="skill-card" style="border-color:rgba(167,139,250,.4);"><strong style="color:#ddd6fe;">02 · Discover</strong><p class="muted">AI client uses MCP to discover the server's available tools.</p></div>
+                <div class="skill-card" style="border-color:rgba(167,139,250,.4);"><strong style="color:#ddd6fe;">03 · Inspect</strong><p class="muted">MCP server queries the Kubernetes API using its restricted ServiceAccount.</p></div>
+                <div class="skill-card" style="border-color:rgba(167,139,250,.4);"><strong style="color:#ddd6fe;">04 · Explain</strong><p class="muted">Pod status, events and bounded logs are returned to the AI for a grounded diagnosis.</p></div>
+            </div>
+            <div class="flow">
+                <span class="node" style="border-color:#a78bfa;">Claude / Cursor</span><span class="arrow">⇄</span>
+                <span class="node" style="border-color:#a78bfa;">MCP · Streamable HTTP</span><span class="arrow">⇄</span>
+                <span class="node">MCP Server Pod</span><span class="arrow">⇄</span>
+                <span class="node aws">Kubernetes API</span>
+            </div>
+            <p class="muted">The server runs in the cluster with a dedicated ServiceAccount. The AI client never receives Kubernetes credentials directly; it communicates with the MCP endpoint, which enforces the server-side access boundary.</p>
+
+            <h2 class="orange">Operational toolset</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0;">
+                <div class="skill-card"><strong>Workloads</strong><p class="muted">Namespaces · Pods · Deployments · Services · Ingresses · HPAs</p></div>
+                <div class="skill-card"><strong>Diagnostics</strong><p class="muted">Pod details · Events · Bounded container logs · Combined pod diagnosis</p></div>
+                <div class="skill-card"><strong>Cluster health</strong><p class="muted">Nodes · Conditions · Capacity · Pod and node resource usage (metrics-server)</p></div>
+                <div class="skill-card"><strong>Storage</strong><p class="muted">PersistentVolumeClaims · status · bindings</p></div>
+            </div>
+
+            <h2 class="orange">Security architecture — read-only is enforced by Kubernetes</h2>
+            <div class="flow">
+                <span class="node">Dedicated ServiceAccount</span><span class="arrow">→</span>
+                <span class="node aws">ClusterRole · get / list / watch</span><span class="arrow">→</span>
+                <span class="node">ClusterRoleBinding</span>
+            </div>
+            <ul class="detail-list">
+                <li><strong>Least-privilege RBAC:</strong> grant only <code>get</code>, <code>list</code> and <code>watch</code> on explicitly selected resource types.</li>
+                <li><strong>No Secrets API access:</strong> exclude Kubernetes Secrets from the role; mask sensitive-looking values in returned environment data, ConfigMaps and logs.</li>
+                <li><strong>Scoped visibility:</strong> namespace allowlist, bounded log lines and response-size limits.</li>
+                <li><strong>Endpoint protection:</strong> bearer-token authentication initially, with OIDC as a later option; never expose the MCP endpoint publicly without TLS and authentication.</li>
+                <li><strong>Hardened workload:</strong> non-root user, read-only root filesystem, dropped Linux capabilities, resource requests/limits and NetworkPolicy.</li>
+                <li><strong>Audit trail:</strong> record tool name, caller, timestamp and safe argument metadata for traceability.</li>
+            </ul>
+
+            <h2 class="orange">Example questions for the AI assistant</h2>
+            <div style="display:grid;gap:9px;margin:12px 0 20px;">
+                <div class="skill-card"><span style="color:#c4b5fd;">“Why is the payments pod crash-looping?”</span><p class="muted">Correlate pod state, restart details, recent events and recent logs.</p></div>
+                <div class="skill-card"><span style="color:#c4b5fd;">“Which deployments have fewer ready replicas than desired?”</span><p class="muted">Compare desired and available replica counts across workloads.</p></div>
+                <div class="skill-card"><span style="color:#c4b5fd;">“Which nodes are under memory pressure?”</span><p class="muted">Inspect node conditions and resource metrics where metrics-server is available.</p></div>
+            </div>
+
+            <h2 class="orange">Build plan</h2>
+            <ol class="detail-list">
+                <li><strong>Core MCP service:</strong> Python 3.12+, official MCP Python SDK (FastMCP), Kubernetes Python client and in-cluster configuration.</li>
+                <li><strong>Read-only tools:</strong> implement resource inspection, event queries, bounded logs and a combined <code>diagnose_pod</code> tool.</li>
+                <li><strong>Cluster packaging:</strong> Docker image and Helm chart for ServiceAccount, ClusterRole, ClusterRoleBinding, Deployment, Service and NetworkPolicy.</li>
+                <li><strong>Security controls:</strong> namespace allowlist, redaction, response limits, endpoint authentication and audit logging.</li>
+                <li><strong>Validation:</strong> pytest plus kind-based integration tests; verify <code>kubectl auth can-i</code> denies writes and Secret reads for the server identity.</li>
+                <li><strong>Delivery:</strong> CI pipeline for linting, tests, image build and vulnerability scanning; document client setup for Claude and Cursor.</li>
+            </ol>
+
+            <h2 class="orange">Technology stack</h2>
+            <div class="chips">
+                <span class="chip" style="background:rgba(167,139,250,.18);color:#ddd6fe;">Claude</span><span class="chip" style="background:rgba(167,139,250,.18);color:#ddd6fe;">Cursor</span><span class="chip" style="background:rgba(167,139,250,.18);color:#ddd6fe;">MCP / FastMCP</span><span class="chip">Python 3.12</span><span class="chip">Kubernetes Python Client</span><span class="chip">RBAC</span><span class="chip">Helm</span><span class="chip">Docker</span><span class="chip">kind</span><span class="chip">pytest</span><span class="chip">NetworkPolicy</span>
+            </div>
+            <p class="muted" style="margin-top:16px;"><strong>Status:</strong> Learning / portfolio project concept. The architecture and feature set describe the intended implementation, not a claim that the server is already deployed or production-ready.</p>
+            <p class="muted" style="margin-top:8px;">Safety note: Kubernetes logs and resource specifications may contain sensitive information. Keep the namespace scope narrow and protect the MCP endpoint with authentication and TLS.</p>
         </div>
     </div>
 
@@ -1365,6 +1464,20 @@
         const termInputEl = () => document.getElementById('term-input');
 
         const TERM_PROJECTS = {
+            k8s_mcp: {
+                title: 'ai kubernetes troubleshooting assistant · read-only mcp',
+                body: [
+                    '  AI client: Claude / Cursor → MCP Streamable HTTP → in-cluster server pod',
+                    '  server uses a dedicated Kubernetes ServiceAccount (not user kubeconfig)',
+                    '  RBAC boundary: get / list / watch only; no writes, exec or Secrets access',
+                    '  tools: namespaces · pods · deployments · services · events · logs · nodes · HPA · PVC',
+                    '  diagnose_pod combines pod state + recent events + bounded logs for AI analysis',
+                    '  guardrails: namespace allowlist · redaction · response limits · token/OIDC auth',
+                    '  hardened pod: non-root · read-only FS · dropped capabilities · NetworkPolicy',
+                    '  build: Python 3.12 · FastMCP · Kubernetes client · Docker · Helm · pytest · kind',
+                    '  status: learning / portfolio project — planned capabilities, not deployed claims'
+                ]
+            },
             alb_nat: {
                 title: 'alb + nat gateway web architecture',
                 body: [
@@ -1451,6 +1564,7 @@
         const TERM_ALIASES = {
             '3tier': 'three_tier', threetier: 'three_tier', 'three-tier': 'three_tier', three_tier: 'three_tier',
             'alb': 'alb_nat', 'nat': 'alb_nat', 'alb-nat': 'alb_nat', alb_nat: 'alb_nat',
+            'k8s-mcp': 'k8s_mcp', 'mcp': 'k8s_mcp', 'ai-k8s': 'k8s_mcp', k8s_mcp: 'k8s_mcp',
             eks: 'eks', k8s: 'k8s', kubernetes: 'k8s',
             cicd: 'cicd', 'ci-cd': 'cicd', pipeline: 'cicd',
             monitoring: 'monitoring', dashboard: 'monitoring', grafana: 'monitoring',
